@@ -1,0 +1,65 @@
+============================================
+github/pr_99
+============================================
+
+task a();
+`ifdef ABC
+  int a;
+`endif
+endtask
+
+module m;
+  initial begin
+`ifdef ABC
+    int b;
+`endif
+  end
+endmodule
+
+----
+
+(source_file
+  (task_declaration
+    (task_body_declaration
+      name: (simple_identifier)
+      (block_item_declaration
+        (conditional_compilation_directive
+          (ifdef_condition
+            (simple_identifier))))
+      (block_item_declaration
+        (data_declaration
+          (data_type_or_implicit
+            (data_type
+              (integer_atom_type)))
+          (list_of_variable_decl_assignments
+            (variable_decl_assignment
+              name: (simple_identifier)))))
+      (statement_or_null
+        (statement
+          (statement_item
+            (conditional_compilation_directive))))))
+  (module_declaration
+    (module_ansi_header
+      (module_keyword)
+      name: (simple_identifier))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (seq_block
+              (block_item_declaration
+                (conditional_compilation_directive
+                  (ifdef_condition
+                    (simple_identifier))))
+              (block_item_declaration
+                (data_declaration
+                  (data_type_or_implicit
+                    (data_type
+                      (integer_atom_type)))
+                  (list_of_variable_decl_assignments
+                    (variable_decl_assignment
+                      name: (simple_identifier)))))
+              (statement_or_null
+                (statement
+                  (statement_item
+                    (conditional_compilation_directive)))))))))))
