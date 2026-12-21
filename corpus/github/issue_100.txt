@@ -1,0 +1,240 @@
+============================================
+github/issue_100
+============================================
+
+module m;
+    initial a().b = x;
+    initial a()[0].b = x;
+    initial a().b[0] = x;
+    initial a()[0].b[0] = x;
+    initial get().bar = me;
+    initial get().bar[0] = me;
+    initial foo::get().bar = me;
+    initial obj.method().field = me;
+
+    // existing parses must keep their shape
+    initial foo.bar[0] = me;
+    initial get().bar;
+endmodule
+
+----
+
+(source_file
+  (module_declaration
+    (module_ansi_header
+      (module_keyword)
+      name: (simple_identifier))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)))
+                  (select
+                    (simple_identifier)))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)))
+                  (select
+                    (bit_select
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number))))))))
+                  (select
+                    (simple_identifier)))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)))
+                  (select
+                    (simple_identifier)
+                    (bit_select
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number)))))))))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)))
+                  (select
+                    (bit_select
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number))))))))
+                  (select
+                    (simple_identifier)
+                    (bit_select
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number)))))))))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)))
+                  (select
+                    (simple_identifier)))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)))
+                  (select
+                    (simple_identifier)
+                    (bit_select
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number)))))))))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (package_scope
+                      (simple_identifier))
+                    (simple_identifier))
+                  (select
+                    (simple_identifier)))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (tf_call
+                    (hierarchical_identifier
+                      (simple_identifier)
+                      (simple_identifier)))
+                  (select
+                    (simple_identifier)))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (one_line_comment)
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (blocking_assignment
+              (operator_assignment
+                (variable_lvalue
+                  (hierarchical_identifier
+                    (simple_identifier)
+                    (simple_identifier))
+                  (select
+                    (bit_select
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number)))))))))
+                (assignment_operator)
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (initial_construct
+      (statement_or_null
+        (statement
+          (statement_item
+            (subroutine_call_statement
+              (subroutine_call
+                (method_call
+                  (primary
+                    (function_subroutine_call
+                      (subroutine_call
+                        (tf_call
+                          (hierarchical_identifier
+                            (simple_identifier))))))
+                  (method_call_body
+                    name: (simple_identifier)))))))))))
