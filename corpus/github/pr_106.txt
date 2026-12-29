@@ -1,0 +1,336 @@
+============================================
+github/pr_106
+============================================
+
+`define W 16
+`define F(x) x
+`define V 1
+
+module m;
+  // macro as the size
+  assign a = `W'd34;
+  assign b = `W'b01;
+  assign c = `W'o17;
+  assign d = `W'h2a;
+  assign e = `W'sh2a;
+  assign f = `W 'h2a;
+  assign g = `F(4)'h3;
+  assign h = `W'dx;
+  assign i = {`W'h3, j} + `W'd1;
+
+  // macro as the value
+  assign k = 8'd`V;
+  assign l = 8'b`V;
+  assign n = 8'o`V;
+  assign o = 8'h`V;
+  assign p = 'h`V;
+
+  // macro as the size and the value
+  assign q = `W'h`V;
+
+  // existing parses must keep their shape
+  assign r = 16'h2a;
+  assign s = `W'(t);
+  assign u = `V;
+endmodule
+
+----
+
+(source_file
+  (text_macro_definition
+    (text_macro_name
+      (simple_identifier))
+    (macro_text))
+  (text_macro_definition
+    (text_macro_name
+      (simple_identifier)
+      (list_of_formal_arguments
+        (formal_argument
+          (simple_identifier))))
+    (macro_text))
+  (text_macro_definition
+    (text_macro_name
+      (simple_identifier))
+    (macro_text))
+  (module_declaration
+    (module_ansi_header
+      (module_keyword)
+      name: (simple_identifier))
+    (one_line_comment)
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (decimal_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (decimal_base)
+                    value: (unsigned_number)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (binary_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (binary_base)
+                    value: (binary_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (octal_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (octal_base)
+                    value: (octal_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (hex_base)
+                    value: (hex_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (hex_base)
+                    value: (hex_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (hex_base)
+                    value: (hex_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (text_macro_usage
+                      (simple_identifier)
+                      (list_of_actual_arguments
+                        (actual_argument
+                          (param_expression
+                            (mintypmax_expression
+                              (expression
+                                (primary
+                                  (primary_literal
+                                    (integral_number
+                                      (decimal_number
+                                        (unsigned_number)))))))))))
+                    base: (hex_base)
+                    value: (hex_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (decimal_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (decimal_base)
+                    value: (x_digit)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            left: (expression
+              (primary
+                (concatenation
+                  (expression
+                    (primary
+                      (primary_literal
+                        (integral_number
+                          (hex_number
+                            size: (text_macro_usage
+                              (simple_identifier))
+                            base: (hex_base)
+                            value: (hex_value))))))
+                  (expression
+                    (primary
+                      (hierarchical_identifier
+                        (simple_identifier)))))))
+            right: (expression
+              (primary
+                (primary_literal
+                  (integral_number
+                    (decimal_number
+                      size: (text_macro_usage
+                        (simple_identifier))
+                      base: (decimal_base)
+                      value: (unsigned_number))))))))))
+    (one_line_comment)
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (decimal_number
+                    size: (unsigned_number)
+                    base: (decimal_base)
+                    value: (text_macro_usage
+                      (simple_identifier))))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (binary_number
+                    size: (unsigned_number)
+                    base: (binary_base)
+                    value: (text_macro_usage
+                      (simple_identifier))))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (octal_number
+                    size: (unsigned_number)
+                    base: (octal_base)
+                    value: (text_macro_usage
+                      (simple_identifier))))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (unsigned_number)
+                    base: (hex_base)
+                    value: (text_macro_usage
+                      (simple_identifier))))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    base: (hex_base)
+                    value: (text_macro_usage
+                      (simple_identifier))))))))))
+    (one_line_comment)
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (text_macro_usage
+                      (simple_identifier))
+                    base: (hex_base)
+                    value: (text_macro_usage
+                      (simple_identifier))))))))))
+    (one_line_comment)
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (primary_literal
+                (integral_number
+                  (hex_number
+                    size: (unsigned_number)
+                    base: (hex_base)
+                    value: (hex_value)))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (cast
+                (casting_type
+                  (hierarchical_identifier
+                    (text_macro_usage
+                      (simple_identifier))))
+                (expression
+                  (primary
+                    (hierarchical_identifier
+                      (simple_identifier))))))))))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (text_macro_usage
+              (simple_identifier))))))))
